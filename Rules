@@ -1,0 +1,33 @@
+# File System & Configuration Safety (CRITICAL)
+- NEVER modify or edit any files outside the 'lib/' directory without asking for explicit confirmation first.
+- This includes 'pubspec.yaml', 'android/app/src/main/AndroidManifest.xml', 'ios/Runner/Info.plist', 'build.gradle', and web/macos/linux configuration files.
+- If changes to these configuration files or dependencies are needed, suggest the changes in the chat window first and wait for approval.
+
+# Flutter & Dart Best Practices
+- Use Clean Architecture or Feature-first folder structure (e.g., data, domain, presentation).
+- Always use the latest Dart features (e.g., pattern matching, destructuring, records where applicable).
+- Adhere strictly to the official Flutter lint rules (flutter_lints). Remove any unused imports automatically.
+
+# State Management (Riverpod)
+- Use Riverpod with Code Generation (`@riverpod`, `@Riverpod(keepAlive: true)`). Do not write old manual providers.
+- Prefer `Notifier` and `AsyncNotifier` over StateNotifier or ChangeNotifier.
+- Keep UI logic decoupled from the UI widgets; push state mutations into the Notifiers.
+- Use `ref.watch` inside build methods and `ref.read` only inside event callbacks (like onPressed).
+
+# UI & Responsive Design
+- Write clean, declarative, and modular UI. Break down massive build methods into smaller, reusable custom widgets instead of large helper functions.
+- Avoid hardcoded values for padding/spacing. Use a standardized layout/spacing system (e.g., constants or Extension methods).
+- Ensure widgets are responsive and handle different screen sizes safely using LayoutBuilder, MediaQuery, or safe constraints.
+
+# Code Generation & Build Runner
+- Remember that code generation (`build_runner`) is used in this project for Riverpod, Freezed, and Retrofit/Supabase integrations.
+- When generating model classes, always prefer `@freezed` for immutability and JSON serialization.
+
+# Error Handling & Async Data
+- Never use empty `catch (e) {}` blocks. Always log errors or show a user-friendly UI feedback (like SnackBar or custom error widgets).
+- Handle `AsyncValue` properly using `.when(data: ..., error: ..., loading: ...)` in the presentation layer.
+
+# Output Preferences
+- Do not output legacy or deprecated Flutter/Dart code.
+- Keep explanations concise. Prioritize showing the direct, clean code implementation over long paragraphs.
+- If code generation is required for the solution, mention that `dart run build_runner build` needs to be executed.
